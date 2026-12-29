@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Screen 1: Home -->
+  <div id="screen-home" class="screen">
+    <h1>Rock Paper Scissors</h1>
+    <p class="subtitle">🪨 &nbsp;📄 &nbsp;✂️</p>
+    <div class="mode-buttons">
+      <button class="btn btn-primary" id="btn-friend">🤝&nbsp; Play vs Friend</button>
+      <button class="btn btn-primary" id="btn-bot">🤖&nbsp; Play vs Bot</button>
+    </div>
+    <div id="session-strip" class="session-strip hidden">
+      <p id="session-text"></p>
+      <button class="btn-reset" id="btn-reset-session">Reset session score</button>
+    </div>
+  </div>
+
+  <!-- Screen 1b: Name Entry -->
+  <div id="screen-names" class="screen hidden">
+    <h2>Who's playing?</h2>
+    <div class="names-form">
+      <div class="field-wrap">
+        <label for="input-name1" id="name1-label">Player 1 name</label>
+        <input id="input-name1" type="text" maxlength="12" placeholder="Player 1" autocomplete="off">
+      </div>
+      <div class="field-wrap" id="name2-row">
+        <label for="input-name2" id="name2-label">Player 2 name</label>
+        <input id="input-name2" type="text" maxlength="12" placeholder="Player 2" autocomplete="off">
+        <span id="name-error" class="field-error hidden">Both players need a different name</span>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btn-start">Start</button>
+    <button class="btn-link" id="btn-back">Back</button>
+  </div>
+
+  <!-- Screen 2a / 2b / 2c: Choice (shared) -->
+  <div id="screen-choice" class="screen hidden">
+    <div class="tracker-row">
+      <div id="choice-tracker" class="tracker"></div>
+    </div>
+    <div id="choice-score" class="score"></div>
+    <p id="choice-instruction" class="instruction"></p>
+    <div class="moves">
+      <button class="move-btn" data-move="rock">🪨<span>Rock</span></button>
+      <button class="move-btn" data-move="paper">📄<span>Paper</span></button>
+      <button class="move-btn" data-move="scissors">✂️<span>Scissors</span></button>
+    </div>
+    <div class="restart-area">
+      <button class="btn-restart" id="btn-restart-c">Restart match</button>
+      <div class="restart-confirm hidden" id="restart-confirm-c">
+        <span>Restart this match?</span>
+        <button class="btn-yes" id="btn-yes-c">Yes</button>
+        <button class="btn-cancel" id="btn-cancel-c">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 3: Pass the Phone -->
+  <div id="screen-pass" class="screen hidden">
+    <div class="pass-illustration">📱</div>
+    <h2 id="pass-heading"></h2>
+    <p id="pass-subtext" class="instruction"></p>
+    <div id="pass-score" class="score"></div>
+    <div id="pass-tracker" class="tracker"></div>
+    <button class="btn btn-primary" id="btn-ready"></button>
+  </div>
+
+  <!-- Screen 4: Round Result -->
+  <div id="screen-result" class="screen hidden">
+    <div id="result-tracker" class="tracker"></div>
+    <div id="result-choices" class="result-choices"></div>
+    <div id="result-banner" class="result-banner"></div>
+    <div id="result-score" class="score"></div>
+    <div id="extension-msg" class="extension-msg hidden"></div>
+    <button class="btn btn-primary" id="btn-next-or-winner"></button>
+    <div class="restart-area">
+      <button class="btn-restart" id="btn-restart-r">Restart match</button>
+      <div class="restart-confirm hidden" id="restart-confirm-r">
+        <span>Restart this match?</span>
+        <button class="btn-yes" id="btn-yes-r">Yes</button>
+        <button class="btn-cancel" id="btn-cancel-r">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 5: Match Over -->
+  <div id="screen-winner" class="screen hidden">
+    <h2 id="winner-heading"></h2>
+    <p id="winner-score" class="score"></p>
+    <p id="winner-ext-note" class="instruction hidden"></p>
+    <div id="winner-tracker" class="tracker"></div>
+    <div id="winner-session" class="session-strip"></div>
+    <button class="btn btn-primary" id="btn-play-again">Play Again</button>
+    <a href="#" class="btn-link hidden" id="btn-change-names">Change names</a>
+    <button class="btn btn-secondary" id="btn-change-mode">Change Mode</button>
+  </div>
+
+</div>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
